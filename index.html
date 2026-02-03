@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: pink;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 60px;
+      color: #b30059;
+      font-size: 2.5rem;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 20px;
+    }
+
+    #yesBtn {
+      background: #ff4da6;
+      color: white;
+    }
+
+    #noBtn {
+      background: #5dade2;
+      color: white;
+    }
+
+    .screen {
+      display: none;
+      padding: 30px;
+    }
+
+    iframe {
+      margin-top: 20px;
+      border-radius: 15px;
+    }
+
+    img {
+      width: 250px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 0 20px rgba(255,0,100,0.6);
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      animation: float 6s infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MAIN SCREEN -->
+  <div id="main" class="screen" style="display:block;">
+    <h1>Will you be my Valentine, Gaurav ❤️💙😋?</h1>
+    <button id="noBtn">No 😐</button>
+    <button id="yesBtn">Obviously YES 😍</button>
+  </div>
+
+  <!-- NO SCREEN -->
+  <div id="noScreen" class="screen">
+    <h1>whyyyyy 🥹</h1>
+
+    <iframe width="300" height="170"
+      src="https://www.youtube.com/embed/1ysGA9ZEEfE?autoplay=1"
+      allow="autoplay">
+    </iframe>
+
+    <h2>you will never see the light of day<br>SAY YES RN 😡🫵🏻</h2>
+  </div>
+
+  <!-- YES SCREEN -->
+  <div id="yesScreen" class="screen">
+    <h1>i love you so much baby 😍</h1>
+
+    <iframe width="300" height="170"
+      src="https://www.redditmedia.com/r/cats/comments/1fmsakp/happy_happy_happy_cat/"
+      allowfullscreen>
+    </iframe>
+
+    <img src="love.png" alt="Us 💖">
+
+    <iframe width="1" height="1"
+      src="https://www.youtube.com/embed/7fTHD07Q9Pw?autoplay=1&loop=1">
+    </iframe>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    noBtn.onclick = () => {
+      document.getElementById("main").style.display = "none";
+      document.getElementById("noScreen").style.display = "block";
+    };
+
+    yesBtn.onclick = () => {
+      document.getElementById("main").style.display = "none";
+      document.getElementById("yesScreen").style.display = "block";
+    };
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      const colors = ["❤️", "💙", "💖"];
+      heart.className = "heart";
+      heart.innerText = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }, 300);
+  </script>
+
+</body>
+</html>
